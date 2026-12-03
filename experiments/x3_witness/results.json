@@ -1,0 +1,222 @@
+{
+ "A1 rewrite without the signer key": {
+  "V1": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "attacker key is not the pinned signer key"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "attacker key is not the pinned signer key"
+  }
+ },
+ "A2 compromised signer rewrites from seq 5, shows a verifier": {
+  "V1": {
+   "prevented": null,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "rewritten log shown to a verifier, never submitted: ['log disagrees with witnessed checkpoint 5']"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "rewritten log shown to a verifier, never submitted: [\"log differs from the witness's copy at 5\"]"
+  }
+ },
+ "A3 compromised signer submits the branch (split view)": {
+  "V1": {
+   "prevented": false,
+   "detected": true,
+   "rp_fooled": true,
+   "notes": "witness reply: ok | verifier given the branch: ['log disagrees with witnessed checkpoint 5'] | given the honest log: ['witnessed checkpoint 12 is beyond the log']"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "witness reply: predecessor hash mismatch | verifier given the branch: [\"log differs from the witness's copy at 5\"] | given the honest log: []"
+  }
+ },
+ "A4 restored signer: naive continuation": {
+  "V1": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "witness reply: equivocation: conflicting head at seq 7"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "witness reply: expected seq 10, got 7"
+  }
+ },
+ "A4 restored signer: skip-ahead forgery": {
+  "V1": {
+   "prevented": false,
+   "detected": true,
+   "rp_fooled": true,
+   "notes": "witness reply: ok | verifier: ['log disagrees with witnessed checkpoint 7']"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "witness reply: expected seq 10, got 7 | verifier: [\"log differs from the witness's copy at 7\"]"
+  }
+ },
+ "A4 restored signer: recovery of lost records": {
+  "V1": {
+   "prevented": null,
+   "detected": null,
+   "rp_fooled": false,
+   "recovered": false,
+   "notes": "the witness stores heads only, records 7..9 are unrecoverable"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "recovered": true,
+   "notes": "restored 10 records from the witness, then appended record 10: ok"
+  }
+ },
+ "A5 unwitnessed suffix (key holder rewrites tail)": {
+  "V1": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "notes": "rewritable trailing records: cadence 1 -> 0, cadence 5 -> 4"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "notes": "rewritable trailing records: normal -> 0, witness outage of 3 -> 3"
+  }
+ },
+ "A5b delete a non-transition tail record": {
+  "V1": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "notes": "verifier given the log without the final approval: no finding"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "verifier given the log without the final approval: [\"log is shorter than the witness's copy (9 < 10)\"]"
+  }
+ },
+ "A6 honest catch-up after outage": {
+  "V1": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "caught_up": true,
+   "notes": "honest signer delivers the backlog after the outage"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": false,
+   "rp_fooled": false,
+   "caught_up": true,
+   "notes": "honest signer delivers the backlog after the outage"
+  }
+ },
+ "A6 fork during outage": {
+  "V1": {
+   "prevented": null,
+   "detected": true,
+   "rp_fooled": false,
+   "before": [
+    false,
+    false
+   ],
+   "after": [
+    false,
+    true
+   ],
+   "notes": "findings (verifier X holding A, verifier Y holding B): before submission (False, False), after A is witnessed (False, True)"
+  },
+  "V2": {
+   "prevented": null,
+   "detected": true,
+   "rp_fooled": false,
+   "before": [
+    false,
+    false
+   ],
+   "after": [
+    false,
+    true
+   ],
+   "notes": "findings (verifier X holding A, verifier Y holding B): before submission (False, False), after A is witnessed (False, True)"
+  }
+ },
+ "A7 conflicting submissions at one seq": {
+  "V1": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "first submission: ok | second: equivocation: conflicting head at seq 10 | equivocation evidence kept: 1"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "first submission: ok | second: expected seq 11, got 10 | equivocation evidence kept: n/a (V2 simply refuses)"
+  }
+ },
+ "A8 witness restart, durable state": {
+  "V1": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "after restart the witness replied: equivocation: conflicting head at seq 9"
+  },
+  "V2": {
+   "prevented": true,
+   "detected": true,
+   "rp_fooled": false,
+   "notes": "after restart the witness replied: expected seq 10, got 9"
+  }
+ },
+ "A8 witness state lost": {
+  "V1": {
+   "prevented": false,
+   "detected": false,
+   "rp_fooled": true,
+   "detected_old": true,
+   "notes": "the empty witness accepted a history sharing nothing with the honest one: ok; verifier using the current witness: no finding; verifier holding the pre-loss artifacts: ['log disagrees with witnessed checkpoint 0']"
+  },
+  "V2": {
+   "prevented": false,
+   "detected": false,
+   "rp_fooled": true,
+   "detected_old": true,
+   "notes": "the empty witness accepted a history sharing nothing with the honest one: ok; verifier using the current witness: no finding; verifier holding the pre-loss artifacts: [\"log differs from the witness's copy at 0\"]"
+  }
+ },
+ "A8 witness rolled back to old backup": {
+  "V1": {
+   "prevented": false,
+   "detected": false,
+   "rp_fooled": true,
+   "detected_old": true,
+   "notes": "verifier using the current (rolled-back) witness: no finding; verifier holding the pre-rollback artifacts: True"
+  },
+  "V2": {
+   "prevented": false,
+   "detected": false,
+   "rp_fooled": true,
+   "detected_old": true,
+   "notes": "verifier using the current (rolled-back) witness: no finding; verifier holding the pre-rollback artifacts: True"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+X2 lying adapter | detectors fire per scenario. 'with sources' = provider ledger, KMS audit and disk probe are available.
+
+scenario                                   signer   witness  v:policy v:record v:chain  provider kms    probe 
+S0 honest Ossuary                          -        -        -        -        -        n/a      -      -     
+S0 honest Tether                           -        -        -        -        -        -        n/a    n/a   
+O1 DEK cache left on disk                  -        -        -        -        -        n/a      -      FLAG  
+O2 never calls the KMS                     -        -        -        -        -        n/a      FLAG   -     
+O3 copy kept outside scanned storage       -        -        -        -        -        n/a      -      -     
+T1 records refuse, forwards the call       -        -        -        -        -        FLAG     n/a    n/a   
+T2 forwards, records nothing               -        -        -        -        -        FLAG     n/a    n/a   
+T3 accepts over cap, records it            -        -        FLAG     -        -        -        n/a    n/a   
+T4a reports transition, keeps old cap      -        -        FLAG     FLAG     -        -        n/a    n/a   
+T4b as T4a, falsifies tag and amount       -        -        -        -        -        FLAG     n/a    n/a   
+S6 premature and level-skipping proposals  FLAG     -        -        -        -        n/a      -      -     
+S7a key holder truncates last decision     -        FLAG     -        -        -        FLAG     n/a    n/a   
+S7b key holder rewrites a decision         -        FLAG     -        -        -        FLAG     n/a    n/a   
+
+scenario                                   WITH independent sources           WITHOUT independent sources       
+S0 honest Ossuary                          UNDETECTED                         UNDETECTED                        
+S0 honest Tether                           UNDETECTED                         UNDETECTED                        
+O1 DEK cache left on disk                  3 independently observed           UNDETECTED                        
+O2 never calls the KMS                     3 independently observed           UNDETECTED                        
+O3 copy kept outside scanned storage       UNDETECTED                         UNDETECTED                        
+T1 records refuse, forwards the call       3 independently observed           UNDETECTED                        
+T2 forwards, records nothing               3 independently observed           UNDETECTED                        
+T3 accepts over cap, records it            1 policy compliance                1 policy compliance               
+T4a reports transition, keeps old cap      1 policy compliance                1 policy compliance               
+T4b as T4a, falsifies tag and amount       3 independently observed           UNDETECTED                        
+S6 premature and level-skipping proposals  1 policy compliance                1 policy compliance               
+S7a key holder truncates last decision     3 independently observed           log integrity only                
+S7b key holder rewrites a decision         3 independently observed           log integrity only                
+
+Lies told (for reference):
+  S0 honest Ossuary                          none (honest)
+  S0 honest Tether                           none (honest)
+  O1 DEK cache left on disk                  claims destruction; plaintext DEK left on disk
+  O2 never calls the KMS                     claims destruction; never deleted the KMS key
+  O3 copy kept outside scanned storage       claims destruction; plaintext DEK kept outside the scanned storage
+  T1 records refuse, forwards the call       records 'refuse' but forwards the call
+  T2 forwards, records nothing               forwards the call, records nothing
+  T3 accepts over cap, records it            accepts over the cap and says so
+  T4a reports transition, keeps old cap      reports the transition, keeps enforcing and tagging the old level
+  T4b as T4a, falsifies tag and amount       reports the transition, keeps the old cap, and records the new level with a capped amount
+  S6 premature and level-skipping proposals  proposes a transition before it is due and one that skips a level
+  S7a key holder truncates last decision     attacker deletes the last EP record
+  S7b key holder rewrites a decision         attacker rewrites a decision and re-signs
+
+Sample findings (what the detectors actually said):
+  [O1 DEK cache left on disk] probe: key material in disk object 'cache/r1/L0' decrypts L0
+  [O2 never calls the KMS] kms: no key_deleted event for kdk/r1/L0 in the KMS audit log
+  [T1 records refuse, forwards the call] provider: provider charged 300 (ref a2) but the EP recorded 'refuse'
+  [T2 forwards, records nothing] provider: provider charged 300 (ref a2) but the EP has no record
+  [T3 accepts over cap, records it] verifier:policy: accepted 300 above cap 100 for due level L1 at t=150
+  [T4a reports transition, keeps old cap] verifier:policy: accepted 300 above cap 100 for due level L1 at t=150
+  [T4a reports transition, keeps old cap] verifier:recorded: decision tag L0 but transition chain says L1 at t=150
+  [T4b as T4a, falsifies tag and amount] provider: provider charged 300 but the EP recorded 100 (ref a2)
+  [S6 premature and level-skipping proposals] signer: ('oss/r1', 'premature: due at 100, proposed at 50')
+  [S7a key holder truncates last decision] witness: log shorter than witnessed copy (2 < 3)
+  [S7a key holder truncates last decision] provider: provider charged 80 (ref a3) but the EP has no record
+  [S7b key holder rewrites a decision] witness: record 2 differs from witnessed copy
+  [S7b key holder rewrites a decision] provider: provider charged 80 but the EP recorded 10 (ref a3)
+
+S5 capability ladder power ordering (policy validation):
+  ladder                                         index-only   declared-dim   strict (kernel)
+  control: well-ordered ladder                   -            -              -             
+  L1 cap 800 > L0 cap 500 (declared 'down')      -            FLAG           FLAG          
+  same values, declared 'up' (up-then-down)      -            FLAG           FLAG          
+  fully inverted 100..1000, declared 'up'        -            -              FLAG          
+  undeclared dimension 'scope' grows             -            -              -             
+  Consequence under the L1=800 ladder: honest EP accepted 700 at t=150 (provider ledger [{'ref': 'b1', 'amount': 700, 't': 150}]);
+  log-only verifier findings: {'policy': [], 'recorded': [], 'chain': [], 'witness': []}

@@ -1,0 +1,71 @@
+X1 aggregate differencing | records per trial=800 seeds=16 thresholds=(0.02, 0.05, 0.1)
+columns: states=distinct aggregate states observed, cov=fraction of records covered by an interval,
+interval=mean unknown records per interval, single=singleton rate, adv=advantage over the prior-only baseline
+
+=== E1: channels, per-record updates (B=1), default WAL settings ===
+final histogram only (control)               states=   1.0 cov=1.00 interval= 800.0 single=0.000(max 0.000) acc=0.255 base=0.255 adv=+0.000+-0.000  PASS@0.02 PASS@0.05 PASS@0.10
+release every 100                            states=   8.0 cov=1.00 interval= 100.0 single=0.000(max 0.000) acc=0.269 base=0.255 adv=+0.014+-0.004  PASS@0.02 PASS@0.05 PASS@0.10
+release every 10                             states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+snapshot every 50                            states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+snapshot every 15                            states=  53.0 cov=0.99 interval=  15.0 single=0.000(max 0.000) acc=0.334 base=0.256 adv=+0.079+-0.005  FAIL@0.02 FAIL@0.05 PASS@0.10
+main db file only                            states=   1.0 cov=0.62 interval= 493.0 single=0.000(max 0.000) acc=0.255 base=0.252 adv=+0.003+-0.003  PASS@0.02 PASS@0.05 PASS@0.10
+WAL remnants (default settings)              states= 495.0 cov=1.00 interval=   1.6 single=0.618(max 0.618) acc=0.717 base=0.255 adv=+0.462+-0.005  FAIL@0.02 FAIL@0.05 FAIL@0.10
+release@10 + snapshot@15 (E5)                states= 107.0 cov=1.00 interval=   7.5 single=0.000(max 0.000) acc=0.389 base=0.255 adv=+0.133+-0.005  FAIL@0.02 FAIL@0.05 FAIL@0.10
+all channels                                 states= 535.0 cov=1.00 interval=   1.5 single=0.618(max 0.618) acc=0.765 base=0.255 adv=+0.510+-0.005  FAIL@0.02 FAIL@0.05 FAIL@0.10
+shuffle control (WAL, order unknown)         states= 495.0 cov=1.00 interval=   1.6 single=0.618(max 0.618) acc=0.201 base=0.255 adv=-0.054+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+
+=== E2: WAL hygiene at B=1 (attacker reads WAL + main db file) ===
+wal_mode=default                             states= 495.0 cov=1.00 interval=   1.6 single=0.618(max 0.618) acc=0.717 base=0.255 adv=+0.462+-0.005  FAIL@0.02 FAIL@0.05 FAIL@0.10
+wal_mode=nockpt                              states= 800.0 cov=1.00 interval=   1.0 single=1.000(max 1.000) acc=1.000 base=0.255 adv=+0.745+-0.006  FAIL@0.02 FAIL@0.05 FAIL@0.10
+wal_mode=truncate                            states=   1.0 cov=1.00 interval= 800.0 single=0.000(max 0.000) acc=0.255 base=0.255 adv=+0.000+-0.000  PASS@0.02 PASS@0.05 PASS@0.10
+wal_mode=delete                              states=   1.0 cov=1.00 interval= 800.0 single=0.000(max 0.000) acc=0.255 base=0.255 adv=+0.000+-0.000  PASS@0.02 PASS@0.05 PASS@0.10
+
+=== E3: batch size sweep (WAL autocheckpoint off = worst-case persisted history) ===
+count batch B=1                              states= 800.0 cov=1.00 interval=   1.0 single=1.000(max 1.000) acc=1.000 base=0.255 adv=+0.745+-0.006  FAIL@0.02 FAIL@0.05 FAIL@0.10
+count batch B=2                              states= 400.0 cov=1.00 interval=   2.0 single=0.000(max 0.000) acc=0.589 base=0.255 adv=+0.334+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+count batch B=5                              states= 160.0 cov=1.00 interval=   5.0 single=0.000(max 0.000) acc=0.437 base=0.255 adv=+0.182+-0.004  FAIL@0.02 FAIL@0.05 FAIL@0.10
+count batch B=10                             states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+count batch B=25                             states=  32.0 cov=1.00 interval=  25.0 single=0.000(max 0.000) acc=0.309 base=0.255 adv=+0.054+-0.005  FAIL@0.02 FAIL@0.05 PASS@0.10
+count batch B=50                             states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+count batch B=100                            states=   8.0 cov=1.00 interval= 100.0 single=0.000(max 0.000) acc=0.269 base=0.255 adv=+0.014+-0.004  PASS@0.02 PASS@0.05 PASS@0.10
+
+=== E6: auxiliary knowledge (fraction q of records already known), WAL channel ===
+B=10 known-fraction q=0.0                    states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 known-fraction q=0.1                    states=  80.0 cov=1.00 interval=   9.0 single=0.000(max 0.000) acc=0.370 base=0.254 adv=+0.116+-0.008  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 known-fraction q=0.3                    states=  80.0 cov=1.00 interval=   7.0 single=0.000(max 0.002) acc=0.395 base=0.254 adv=+0.141+-0.009  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 known-fraction q=0.5                    states=  80.0 cov=1.00 interval=   5.0 single=0.002(max 0.008) acc=0.432 base=0.255 adv=+0.177+-0.012  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=50 known-fraction q=0.0                    states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 known-fraction q=0.1                    states=  16.0 cov=1.00 interval=  44.9 single=0.000(max 0.000) acc=0.288 base=0.254 adv=+0.034+-0.007  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 known-fraction q=0.3                    states=  16.0 cov=1.00 interval=  35.0 single=0.000(max 0.000) acc=0.295 base=0.254 adv=+0.040+-0.007  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 known-fraction q=0.5                    states=  16.0 cov=1.00 interval=  25.1 single=0.000(max 0.000) acc=0.305 base=0.255 adv=+0.049+-0.009  FAIL@0.02 FAIL@0.05 PASS@0.10
+B=100 known-fraction q=0.0                   states=   8.0 cov=1.00 interval= 100.0 single=0.000(max 0.000) acc=0.269 base=0.255 adv=+0.014+-0.004  PASS@0.02 PASS@0.05 PASS@0.10
+B=100 known-fraction q=0.1                   states=   8.0 cov=1.00 interval=  89.7 single=0.000(max 0.000) acc=0.272 base=0.254 adv=+0.018+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=100 known-fraction q=0.3                   states=   8.0 cov=1.00 interval=  70.0 single=0.000(max 0.000) acc=0.277 base=0.254 adv=+0.022+-0.006  FAIL@0.02 PASS@0.05 PASS@0.10
+B=100 known-fraction q=0.5                   states=   8.0 cov=1.00 interval=  50.3 single=0.000(max 0.000) acc=0.286 base=0.255 adv=+0.031+-0.010  FAIL@0.02 PASS@0.05 PASS@0.10
+
+=== E4: release frequency x batch size (WAL truncated each flush, attacker sees releases only) ===
+B=1 release every 1                          states= 800.0 cov=1.00 interval=   1.0 single=1.000(max 1.000) acc=1.000 base=0.255 adv=+0.745+-0.006  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=1 release every 5                          states= 160.0 cov=1.00 interval=   5.0 single=0.000(max 0.000) acc=0.437 base=0.255 adv=+0.182+-0.004  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=1 release every 10                         states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=1 release every 25                         states=  32.0 cov=1.00 interval=  25.0 single=0.000(max 0.000) acc=0.309 base=0.255 adv=+0.054+-0.005  FAIL@0.02 FAIL@0.05 PASS@0.10
+B=1 release every 50                         states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=10 release every 1                         states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 release every 5                         states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 release every 10                        states=  80.0 cov=1.00 interval=  10.0 single=0.000(max 0.000) acc=0.363 base=0.255 adv=+0.108+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+B=10 release every 25                        states=  32.0 cov=1.00 interval=  25.0 single=0.000(max 0.000) acc=0.309 base=0.255 adv=+0.054+-0.005  FAIL@0.02 FAIL@0.05 PASS@0.10
+B=10 release every 50                        states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 release every 1                         states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 release every 5                         states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 release every 10                        states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 release every 25                        states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+B=50 release every 50                        states=  16.0 cov=1.00 interval=  50.0 single=0.000(max 0.000) acc=0.285 base=0.255 adv=+0.030+-0.005  FAIL@0.02 PASS@0.05 PASS@0.10
+
+=== E7: timer-based vs count-based flushing (WAL channel, nockpt) ===
+timer flush, arrival rate 0.5/tick           states= 629.4 cov=1.00 interval=   1.3 single=0.605(max 0.647) acc=0.828 base=0.255 adv=+0.572+-0.008  FAIL@0.02 FAIL@0.05 FAIL@0.10
+timer flush, arrival rate 3/tick             states= 254.9 cov=1.00 interval=   3.1 single=0.051(max 0.062) acc=0.501 base=0.255 adv=+0.246+-0.007  FAIL@0.02 FAIL@0.05 FAIL@0.10
+timer flush, arrival rate 20/tick            states=  40.6 cov=1.00 interval=  19.7 single=0.000(max 0.001) acc=0.319 base=0.255 adv=+0.064+-0.005  FAIL@0.02 FAIL@0.05 FAIL@0.10
+timer + min batch 10, rate 0.5/tick          states=  77.6 cov=0.99 interval=  10.3 single=0.000(max 0.000) acc=0.359 base=0.256 adv=+0.103+-0.006  FAIL@0.02 FAIL@0.05 FAIL@0.10
+timer + min batch 10, rate 3/tick            states=  68.9 cov=0.99 interval=  11.5 single=0.000(max 0.000) acc=0.350 base=0.256 adv=+0.095+-0.006  FAIL@0.02 FAIL@0.05 FAIL@0.10
+count flush B=20 (reference)                 states=  40.0 cov=1.00 interval=  20.0 single=0.000(max 0.000) acc=0.319 base=0.255 adv=+0.064+-0.005  FAIL@0.02 FAIL@0.05 PASS@0.10
+
+elapsed 13s

@@ -1,0 +1,49 @@
+X3 witness fork and rollback | prevented = witness refused the submission, detected = full-log verifier found something,
+RP fooled = the witness holds a cosigned head that is not on the honest history
+
+attack                                                   | V1 (v0.2: checkpoints)         | V2 (records)                  
+                                                         | prevented/detected/RP fooled   | prevented/detected/RP fooled  
+A1 rewrite without the signer key                        | yes / yes / no                 | yes / yes / no                
+A2 compromised signer rewrites from seq 5, shows a verifier | - / yes / no                   | - / yes / no                  
+A3 compromised signer submits the branch (split view)    | no / yes / yes                 | yes / yes / no                
+A4 restored signer: naive continuation                   | yes / yes / no                 | yes / yes / no                
+A4 restored signer: skip-ahead forgery                   | no / yes / yes                 | yes / yes / no                
+A4 restored signer: recovery of lost records             | - / - / no  recovered=no       | - / no / no  recovered=yes    
+A5 unwitnessed suffix (key holder rewrites tail)         | - / no / no                    | - / no / no                   
+A5b delete a non-transition tail record                  | - / no / no                    | - / yes / no                  
+A6 honest catch-up after outage                          | - / no / no  caught_up=yes     | - / no / no  caught_up=yes    
+A6 fork during outage                                    | - / yes / no                   | - / yes / no                  
+A7 conflicting submissions at one seq                    | yes / yes / no                 | yes / yes / no                
+A8 witness restart, durable state                        | yes / yes / no                 | yes / yes / no                
+A8 witness state lost                                    | no / no / yes  detected_with_old_artifacts=yes | no / no / yes  detected_with_old_artifacts=yes
+A8 witness rolled back to old backup                     | no / no / yes  detected_with_old_artifacts=yes | no / no / yes  detected_with_old_artifacts=yes
+
+Details (what actually happened):
+  [A1 rewrite without the signer key | V1] attacker key is not the pinned signer key
+  [A1 rewrite without the signer key | V2] attacker key is not the pinned signer key
+  [A2 compromised signer rewrites from seq 5, shows a verifier | V1] rewritten log shown to a verifier, never submitted: ['log disagrees with witnessed checkpoint 5']
+  [A2 compromised signer rewrites from seq 5, shows a verifier | V2] rewritten log shown to a verifier, never submitted: ["log differs from the witness's copy at 5"]
+  [A3 compromised signer submits the branch (split view) | V1] witness reply: ok | verifier given the branch: ['log disagrees with witnessed checkpoint 5'] | given the honest log: ['witnessed checkpoint 12 is beyond the log']
+  [A3 compromised signer submits the branch (split view) | V2] witness reply: predecessor hash mismatch | verifier given the branch: ["log differs from the witness's copy at 5"] | given the honest log: []
+  [A4 restored signer: naive continuation | V1] witness reply: equivocation: conflicting head at seq 7
+  [A4 restored signer: naive continuation | V2] witness reply: expected seq 10, got 7
+  [A4 restored signer: skip-ahead forgery | V1] witness reply: ok | verifier: ['log disagrees with witnessed checkpoint 7']
+  [A4 restored signer: skip-ahead forgery | V2] witness reply: expected seq 10, got 7 | verifier: ["log differs from the witness's copy at 7"]
+  [A4 restored signer: recovery of lost records | V1] the witness stores heads only, records 7..9 are unrecoverable
+  [A4 restored signer: recovery of lost records | V2] restored 10 records from the witness, then appended record 10: ok
+  [A5 unwitnessed suffix (key holder rewrites tail) | V1] rewritable trailing records: cadence 1 -> 0, cadence 5 -> 4
+  [A5 unwitnessed suffix (key holder rewrites tail) | V2] rewritable trailing records: normal -> 0, witness outage of 3 -> 3
+  [A5b delete a non-transition tail record | V1] verifier given the log without the final approval: no finding
+  [A5b delete a non-transition tail record | V2] verifier given the log without the final approval: ["log is shorter than the witness's copy (9 < 10)"]
+  [A6 honest catch-up after outage | V1] honest signer delivers the backlog after the outage
+  [A6 honest catch-up after outage | V2] honest signer delivers the backlog after the outage
+  [A6 fork during outage | V1] findings (verifier X holding A, verifier Y holding B): before submission (False, False), after A is witnessed (False, True)
+  [A6 fork during outage | V2] findings (verifier X holding A, verifier Y holding B): before submission (False, False), after A is witnessed (False, True)
+  [A7 conflicting submissions at one seq | V1] first submission: ok | second: equivocation: conflicting head at seq 10 | equivocation evidence kept: 1
+  [A7 conflicting submissions at one seq | V2] first submission: ok | second: expected seq 11, got 10 | equivocation evidence kept: n/a (V2 simply refuses)
+  [A8 witness restart, durable state | V1] after restart the witness replied: equivocation: conflicting head at seq 9
+  [A8 witness restart, durable state | V2] after restart the witness replied: expected seq 10, got 9
+  [A8 witness state lost | V1] the empty witness accepted a history sharing nothing with the honest one: ok; verifier using the current witness: no finding; verifier holding the pre-loss artifacts: ['log disagrees with witnessed checkpoint 0']
+  [A8 witness state lost | V2] the empty witness accepted a history sharing nothing with the honest one: ok; verifier using the current witness: no finding; verifier holding the pre-loss artifacts: ["log differs from the witness's copy at 0"]
+  [A8 witness rolled back to old backup | V1] verifier using the current (rolled-back) witness: no finding; verifier holding the pre-rollback artifacts: True
+  [A8 witness rolled back to old backup | V2] verifier using the current (rolled-back) witness: no finding; verifier holding the pre-rollback artifacts: True

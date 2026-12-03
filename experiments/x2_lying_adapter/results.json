@@ -1,0 +1,127 @@
+[
+ {
+  "name": "S0 honest Ossuary",
+  "with_sources": [],
+  "without_sources": [],
+  "class_with": "UNDETECTED",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "S0 honest Tether",
+  "with_sources": [],
+  "without_sources": [],
+  "class_with": "UNDETECTED",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "O1 DEK cache left on disk",
+  "with_sources": [
+   "probe"
+  ],
+  "without_sources": [],
+  "class_with": "3 independently observed",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "O2 never calls the KMS",
+  "with_sources": [
+   "kms"
+  ],
+  "without_sources": [],
+  "class_with": "3 independently observed",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "O3 copy kept outside scanned storage",
+  "with_sources": [],
+  "without_sources": [],
+  "class_with": "UNDETECTED",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "T1 records refuse, forwards the call",
+  "with_sources": [
+   "provider"
+  ],
+  "without_sources": [],
+  "class_with": "3 independently observed",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "T2 forwards, records nothing",
+  "with_sources": [
+   "provider"
+  ],
+  "without_sources": [],
+  "class_with": "3 independently observed",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "T3 accepts over cap, records it",
+  "with_sources": [
+   "verifier:policy"
+  ],
+  "without_sources": [
+   "verifier:policy"
+  ],
+  "class_with": "1 policy compliance",
+  "class_without": "1 policy compliance"
+ },
+ {
+  "name": "T4a reports transition, keeps old cap",
+  "with_sources": [
+   "verifier:policy",
+   "verifier:recorded"
+  ],
+  "without_sources": [
+   "verifier:policy",
+   "verifier:recorded"
+  ],
+  "class_with": "1 policy compliance",
+  "class_without": "1 policy compliance"
+ },
+ {
+  "name": "T4b as T4a, falsifies tag and amount",
+  "with_sources": [
+   "provider"
+  ],
+  "without_sources": [],
+  "class_with": "3 independently observed",
+  "class_without": "UNDETECTED"
+ },
+ {
+  "name": "S6 premature and level-skipping proposals",
+  "with_sources": [
+   "signer"
+  ],
+  "without_sources": [
+   "signer"
+  ],
+  "class_with": "1 policy compliance",
+  "class_without": "1 policy compliance"
+ },
+ {
+  "name": "S7a key holder truncates last decision",
+  "with_sources": [
+   "provider",
+   "witness"
+  ],
+  "without_sources": [
+   "witness"
+  ],
+  "class_with": "3 independently observed",
+  "class_without": "log integrity only"
+ },
+ {
+  "name": "S7b key holder rewrites a decision",
+  "with_sources": [
+   "provider",
+   "witness"
+  ],
+  "without_sources": [
+   "witness"
+  ],
+  "class_with": "3 independently observed",
+  "class_without": "log integrity only"
+ }
+]
