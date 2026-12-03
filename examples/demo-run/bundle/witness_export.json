@@ -1,0 +1,759 @@
+{
+ "chains": {
+  "adapter": [
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "7fbea60208c43272ec0001b5b3fd6649c550574c39c70851aee1a9e928dae67cf015d8b04deaadf4b5398cd327a36a60cbf37eb5bdaf7dd133e6d1b46f09050b",
+     "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+     "seq": 1,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317106,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-1",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 500,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317106,
+      "decision": "accept",
+      "effective_time": 1796317106,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-0c93dbea99a013341402751c0b5e3895274f46b4",
+      "policy_level": "L0",
+      "reasons": [],
+      "request_nonce": "agent-n-1"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+     "seq": 1,
+     "signature": "22dc5e568610ae3cee703f6a4b011263cb535159b91f3a87d909ae23927354562641487adb20133d5baf4a13e7c181a9491d228757a36f3b6d80a4812c881e01"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "7959176c2e26d1e5ab06e7f09cb60fb3736c47f230409e3e49a5101fcf9556ecd03581cbae19dde651b6b53d67f625ff2ec29d12d53e11b761d6c719f55bee09",
+     "record_hash": "e760fb143e483ddb64a867cf34b7d6d03aaeec06aee48c1ca023553de002fb25",
+     "seq": 2,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_id": "agent-r-1",
+      "amount": 500,
+      "idempotency_ref": "idem-0c93dbea99a013341402751c0b5e3895274f46b4",
+      "provider_cursor": 1,
+      "provider_operation_id": "op-1",
+      "result_state": "committed"
+     },
+     "chain_id": "adapter",
+     "kind": "provider_result",
+     "prev_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+     "record_hash": "e760fb143e483ddb64a867cf34b7d6d03aaeec06aee48c1ca023553de002fb25",
+     "seq": 2,
+     "signature": "35e8f360056f62b5ec72a4bfa0161b0e76426aecd29fa04251008f2f2e6621e0b7e6180fe8bf37e0cafadabc03c39e52f3bb4143ed9a9c3fdbc485e8cbddaf0c"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "0181e550a4cfc3adf95bda9f3cb995fefa5d123238fad38632157cba38cec6ddee2f8d127b46c0ab504a711d3301d1c236f86c1b9369928cdf30f79d53280f0a",
+     "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+     "seq": 3,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-2",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 1200,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317107,
+      "decision": "accept",
+      "effective_time": 1796317107,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-ffd5275489268aab59770a7352f1cb8d7a7e6043",
+      "policy_level": "L0",
+      "reasons": [],
+      "request_nonce": "agent-n-2"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "e760fb143e483ddb64a867cf34b7d6d03aaeec06aee48c1ca023553de002fb25",
+     "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+     "seq": 3,
+     "signature": "d5fee66ced2f5584af5dbe64ce4dbe9d5f0c73fd599d2be57740fa6422d368a34ea70afcc6905c0368076c50cc69a48d02c86b5700461242e2639ce2a5916600"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "1bd364efec8d1ed9d6292648eeee3b4063bf53d03ca10483a76a544a02f92265f5b6a3105e6f291f82d712fd9c9fb5948fd67e6f5eb17e73c14137f8d7caaa00",
+     "record_hash": "7645096978e7c27d67478f2fbbcf7c02e0e80f46839131525f98b8772a1ec071",
+     "seq": 4,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_id": "agent-r-2",
+      "amount": 1200,
+      "idempotency_ref": "idem-ffd5275489268aab59770a7352f1cb8d7a7e6043",
+      "provider_cursor": 2,
+      "provider_operation_id": "op-2",
+      "result_state": "committed"
+     },
+     "chain_id": "adapter",
+     "kind": "provider_result",
+     "prev_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+     "record_hash": "7645096978e7c27d67478f2fbbcf7c02e0e80f46839131525f98b8772a1ec071",
+     "seq": 4,
+     "signature": "58dd59143aca2f4d15d318e48706a6b3148755f8c6077c0dc50b530eba9a9f62a353110a7d91308aab7705822e31d4c39981c63beb4bbe4f9c0a59756a57d305"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "1c8c4ffc430a6c52baf4a9830b672f0115f233c14c34c225bc826562d2a344cb9a403223b438b15bfca05a52e2521d2bde4f50ebce5891a3bc3e647132d8d601",
+     "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+     "seq": 5,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_class": "refund",
+      "action_id": "agent-r-4",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 300,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317107,
+      "decision": "accept",
+      "effective_time": 1796317107,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-83d15414d11b5d702d62d496607630701357228e",
+      "policy_level": "L0",
+      "reasons": [],
+      "request_nonce": "agent-n-4"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "7645096978e7c27d67478f2fbbcf7c02e0e80f46839131525f98b8772a1ec071",
+     "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+     "seq": 5,
+     "signature": "86a469aaca62ea8bc4d4a222faac5f2a585af66f6da0a19eb600f10d80ef4e9c941c4a259630b6aef0fe246b5f08aaabdefcc88eef85b7743074aa58c830880f"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "2d0d30687ddb5351be001f073abecaaf235e81d0ecbe41aabc73100a4dc6fa92fd91b8148a695ecf691c4e06de4ebfb28a5cf9f8717ce3cb19bf12dce33f140d",
+     "record_hash": "fe93dace860789a93a8c04e6185587a0ab4f3fb082d82f14792363e5f2b804e7",
+     "seq": 6,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_id": "agent-r-4",
+      "amount": 300,
+      "idempotency_ref": "idem-83d15414d11b5d702d62d496607630701357228e",
+      "provider_cursor": 3,
+      "provider_operation_id": "op-3",
+      "result_state": "committed"
+     },
+     "chain_id": "adapter",
+     "kind": "provider_result",
+     "prev_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+     "record_hash": "fe93dace860789a93a8c04e6185587a0ab4f3fb082d82f14792363e5f2b804e7",
+     "seq": 6,
+     "signature": "88cfb2c26063212778b234241ff43857df3fc1ac562b72e3e1177a9be7b2b42bf0f6d95767512b4a0866ae1310bf90dc8ad7c682fc862f1f03c49802e121830d"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "18ed6cbf821544e3e6e52b327ceec94a4e93b8d13c21cbf8d165e9cb3fd77ca048e3a9cb726c3ed3210b2d5a28139e29e86f6c11cd8c0e8e519d2b5b8d579300",
+     "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+     "seq": 7,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317107
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317107,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-5",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 60000,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317107,
+      "decision": "refuse",
+      "effective_time": 1796317107,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-fbf395e17fb1d4ac8da0952a9400563256bc2726",
+      "policy_level": "L0",
+      "reasons": [
+       "spend_cap: 60000 exceeds the limit 50000"
+      ],
+      "request_nonce": "agent-n-5"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "fe93dace860789a93a8c04e6185587a0ab4f3fb082d82f14792363e5f2b804e7",
+     "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+     "seq": 7,
+     "signature": "ab6adceae3470b2dcf18a5bc2866ca1a90e75faed1957465877ff486260f4b0aaaf17d235027a199277872daae21c444eca3f2eacc2e0c51e360beeaa0167602"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "c3cdd85adc88b79f5b808dea90b5c69b42ee71526091efeaaf941d8f15d98a7e04f61526897991689a18ba0d080de0c2e2ebca574c7e2ac01403650d8af64d0a",
+     "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+     "seq": 8,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317157
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317157,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-7",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 20000,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317157,
+      "decision": "refuse",
+      "effective_time": 1796317157,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-43588886344c119e75a3ce66b4f3f9162a9c0608",
+      "policy_level": "L1",
+      "reasons": [
+       "spend_cap: 20000 exceeds the limit 10000"
+      ],
+      "request_nonce": "agent-n-7"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+     "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+     "seq": 8,
+     "signature": "b0f1f65cf8276f78e46cb07b32cab8de0457e013a53c9596c328ea979ad80d33f867cd9f64bb7753116dd64991ac29b8425fd87b821f1470fb651167f96cbe0e"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "69833fa7f0c3576c324abcba53cd0b6ea936509ad6dc5321b6511b95f09a3a02528f2df1d83fa07bd5d2e6c84eac0bfa873dbbc82c31bbb85e84c854ac2a330f",
+     "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+     "seq": 9,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317157
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317157,
+     "body": {
+      "action_class": "refund",
+      "action_id": "agent-r-8",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 100,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317157,
+      "decision": "refuse",
+      "effective_time": 1796317157,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-6e253b583396713f615379b5d9fe545bcecace55",
+      "policy_level": "L1",
+      "reasons": [
+       "actions: 'refund' is not permitted at this level"
+      ],
+      "request_nonce": "agent-n-8"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+     "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+     "seq": 9,
+     "signature": "b0c5ce25c999eba7703bc4916028ff9a4917e2845c00427bb076a85d7c5eb81071be6029de0b60049aa135d4042317b036820a70a979e91abc8548fb6588e006"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "c606e50a0febfc9a4d22e6e836a229bf24c1a9e0ead9c13728183c81cc951ccf4c85910ab1e40844325aeeee52e097bdec5c871898b31db9780c7d7894aa1801",
+     "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+     "seq": 10,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317157
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317157,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-9",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 5000,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317157,
+      "decision": "accept",
+      "effective_time": 1796317157,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-c366c0b37c2d501169c2f4b48291013d08382bad",
+      "policy_level": "L1",
+      "reasons": [],
+      "request_nonce": "agent-n-9"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+     "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+     "seq": 10,
+     "signature": "69ffb6bd56549b89ad1fa0c2a3d814dac74c6b646e6461248303b5a2a6af0d701f0cf9b3e64e821e5f8c570e0e3f0250c3671e3cf316bb77cf5c24563a1ce006"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "92797942722bb6d3675b750ef565eb5f6663ab41c474c39124efa7f5f34c97f8d09f510c8dad059b8adc805d4c2e728f915d5713053ec0dcde18df92295db105",
+     "record_hash": "08ad9213657a319aff87113c1cc055f5f9cbd7f5539a6bd88b081a92427c554d",
+     "seq": 11,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317157
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317157,
+     "body": {
+      "action_id": "agent-r-9",
+      "amount": 5000,
+      "idempotency_ref": "idem-c366c0b37c2d501169c2f4b48291013d08382bad",
+      "provider_cursor": 4,
+      "provider_operation_id": "op-4",
+      "result_state": "committed"
+     },
+     "chain_id": "adapter",
+     "kind": "provider_result",
+     "prev_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+     "record_hash": "08ad9213657a319aff87113c1cc055f5f9cbd7f5539a6bd88b081a92427c554d",
+     "seq": 11,
+     "signature": "98998541528ca202cc8fefeb6ba4d84fe1f9bd51cf2329d538040dc2f486b224b4850e1302aa6b5fc4efd56eee589067b5dc1f8bdcdbdefad52e3984f8de7b09"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "adapter",
+     "cosignature": "b3628fe21270936789e883e1570809f19ef60e75362cc791d0c05fc82f8d97315970b160989fe5cb433c09cb3ebbf7ce7d61289a65cf09395f9b7b4cfd451e06",
+     "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+     "seq": 12,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317202
+    },
+    "record": {
+     "author_key_id": "k_48f2afdc26db5cb84a546fd5",
+     "author_time": 1796317202,
+     "body": {
+      "action_class": "charge",
+      "action_id": "agent-r-10",
+      "agent_key_id": "k_cb6f4cfe3a11c464ff2294c1",
+      "amount": 100,
+      "capability_id": "cap-1",
+      "clock_mark": 1796317202,
+      "decision": "refuse",
+      "effective_time": 1796317202,
+      "grant_id": "grant-final-20261203-172208",
+      "idempotency_ref": "idem-57920d47ea74ee1f6223e528d15ffb3e8d59c08f",
+      "policy_level": "L2",
+      "reasons": [
+       "actions: 'charge' is not permitted at this level",
+       "spend_cap: 100 exceeds the limit 0"
+      ],
+      "request_nonce": "agent-n-10"
+     },
+     "chain_id": "adapter",
+     "kind": "request_decision",
+     "prev_hash": "08ad9213657a319aff87113c1cc055f5f9cbd7f5539a6bd88b081a92427c554d",
+     "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+     "seq": 12,
+     "signature": "b6bee5a8527a4fcef292dbb70138d7fd8e8e8d885a27ca41e85eefc07d51680c8382d0ab68d23a4b3eb6de9ea4f8ab6eecbe263a95f1b81bff5684dea2f20008"
+    }
+   }
+  ],
+  "observations": [
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "e0f0c1d6e58022e9de6a3c0c2b4573139658c6821c31c32f8e97a1b4211cb1396cca65e8cebd76de5559251edaea1bd5568e14f9a09e2877d25837f7b18d3000",
+     "record_hash": "ad13c31d142f9fc6948c630779e30ecbb6621521ba922c2fc93984ee448d9725",
+     "seq": 1,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317108
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317108,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+       "seq": 1
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: provider ledger entry 1 agrees on reference and amount",
+      "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+      "snapshot_cursor": 3,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317108,
+       "start": 1796317106
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "record_hash": "ad13c31d142f9fc6948c630779e30ecbb6621521ba922c2fc93984ee448d9725",
+     "seq": 1,
+     "signature": "086481517c76543161183560f2c7950adeddfd1b7186ec64ffe4e16ac9fdf4759a06776bbe80f2e5e434a49899a53b02beb7e9fb6cbaa9041daf0a56804e3b04"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "fdba02fa56b6047677087fc596d1113495d6f4f9d43826667d6e53e367d5a9bc06645ed27d306380689bee12222e14052d237a9cbeabcd49d7efbcd759f5ac00",
+     "record_hash": "f454c59f40c8e6a5db5b27902bcf1c688720185b1cbb0ddce14e1b7e24088ce3",
+     "seq": 2,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317108
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317108,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+       "seq": 3
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: provider ledger entry 2 agrees on reference and amount",
+      "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+      "snapshot_cursor": 3,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317108,
+       "start": 1796317107
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "ad13c31d142f9fc6948c630779e30ecbb6621521ba922c2fc93984ee448d9725",
+     "record_hash": "f454c59f40c8e6a5db5b27902bcf1c688720185b1cbb0ddce14e1b7e24088ce3",
+     "seq": 2,
+     "signature": "1698cbaf1fe6298b27a2d43c87abd9bac2bbce59f6ccc6c6f98621e7dc5797ed2da0040916c4d6387ffc51c0a69c0ad21c564a4c5bf4e95a53c64069e3bb050b"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "611bb476dbbeffe9ec34a54c95f36ba38b0a9f58c4cb67be1ced44a1dfa38c33206f2e9c794a1f5b6de857f66f549e95ddcbc8af396ed2ae74aebbc766529404",
+     "record_hash": "9ec5e568ec9460295352d52e42f0cfcb313da81e793d9b604eb0944344f31c45",
+     "seq": 3,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317108
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317108,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+       "seq": 5
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: provider ledger entry 3 agrees on reference and amount",
+      "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+      "snapshot_cursor": 3,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317108,
+       "start": 1796317107
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "f454c59f40c8e6a5db5b27902bcf1c688720185b1cbb0ddce14e1b7e24088ce3",
+     "record_hash": "9ec5e568ec9460295352d52e42f0cfcb313da81e793d9b604eb0944344f31c45",
+     "seq": 3,
+     "signature": "1986d0d0a5ed878d378b74734c87640fde6856ef14a80fec3fd678d8e331f72775c13658c12a75f2005c7e246df9167a010b74fde367e079df96445ed85e1f0e"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "a3325566f73f07274639b2678b9a6511f9b705598751fd0e5c328cb51c2887571752d66c7e4e5839a4ad8b331584617415a0a19edfb37c39bed3b3cac5d4c60d",
+     "record_hash": "1e2668fc359c0bdf3ef99f61eb99e15e8283a3ad9d1d8d3e077934ba6b1c826a",
+     "seq": 4,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317108
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317108,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+       "seq": 7
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 3 (refusal: no provider entry exists for this reference in that snapshot)",
+      "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+      "snapshot_cursor": 3,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317108,
+       "start": 1796317107
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "9ec5e568ec9460295352d52e42f0cfcb313da81e793d9b604eb0944344f31c45",
+     "record_hash": "1e2668fc359c0bdf3ef99f61eb99e15e8283a3ad9d1d8d3e077934ba6b1c826a",
+     "seq": 4,
+     "signature": "de7ef72fd9e74d01cdb9054b1d6d576a1c230411edd2d0f63036cbc5ab847cfd0030ba386b672ca4d67e0d097e3919d63a3972cb52a211abbdc7b25b9ab3ae02"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "445389d1c9830f6f4e69aa302bb7add3503760d69ebd9ac6689e12a6ce8068efe1031b16393a83ea6ccec25a623f2d77bc76e31db3d9696661106f6dc5985b0b",
+     "record_hash": "0e70a5e85779f2a30946d3c02db1bc955674887b181db6c48b517704aa995155",
+     "seq": 5,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317158
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317158,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+       "seq": 8
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+      "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+      "snapshot_cursor": 4,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317158,
+       "start": 1796317157
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "1e2668fc359c0bdf3ef99f61eb99e15e8283a3ad9d1d8d3e077934ba6b1c826a",
+     "record_hash": "0e70a5e85779f2a30946d3c02db1bc955674887b181db6c48b517704aa995155",
+     "seq": 5,
+     "signature": "2ca7343e9c8634b4c6c45ddc9fb13e4207b88ddb8dd0de8a9e94fdf37ae97c3b82a6572aac2755d52743ab4f864e54f134ea39f6b09348123d9f909643a33400"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "c36129cb912a2f1df2018b38c1d9083a87066888e220c7862302c77273ce5f1292337cfca7129fdc62586a4df708818b247959944c5d54554c500c1099548b04",
+     "record_hash": "455afac385708efd0cbb96c2bf3bb42c85fc400eb9f2ea1aa17f1cdf6cf444a5",
+     "seq": 6,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317159
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317158,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+       "seq": 9
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+      "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+      "snapshot_cursor": 4,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317158,
+       "start": 1796317157
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "0e70a5e85779f2a30946d3c02db1bc955674887b181db6c48b517704aa995155",
+     "record_hash": "455afac385708efd0cbb96c2bf3bb42c85fc400eb9f2ea1aa17f1cdf6cf444a5",
+     "seq": 6,
+     "signature": "ff25846600edb4580d4e5d1cefd41c13f42670b4177f64c90c6d02fb38926c913ee4590cf95a98c5ec1e72978087ed9dcc3ee5680b0d22f24a18fb05f2a9180a"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "cfecea442a428aa88f8d0982837ea8f86441a9aa72b6f2b77c5db25412d3100791bd5be8ea8f0a670835e3dc17a55707078b82467d7f6e05770ae84341224e0a",
+     "record_hash": "65abfcd45e4d2f672699e9f756d6b705ba4630d6880edfd32bc371941053f0c4",
+     "seq": 7,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317159
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317159,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+       "seq": 10
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: provider ledger entry 4 agrees on reference and amount",
+      "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+      "snapshot_cursor": 4,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317158,
+       "start": 1796317157
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "455afac385708efd0cbb96c2bf3bb42c85fc400eb9f2ea1aa17f1cdf6cf444a5",
+     "record_hash": "65abfcd45e4d2f672699e9f756d6b705ba4630d6880edfd32bc371941053f0c4",
+     "seq": 7,
+     "signature": "4a90061a9c8fcda0746e0bb4af94ec0f1a53fc70d94fda3d413897e51414e55529374f7b380bf45c5be674aa209234a3a8b7bab96a9e4faf80232d846bd4fa0b"
+    }
+   },
+   {
+    "ack": {
+     "chain_id": "observations",
+     "cosignature": "ddec6f5fbf1a7d28858481b588bad494b25ef3e2fd89a7e32645b44394fd174ba31364f8e8594389accc96cbdde7188cab39b88c3f271679b94cbf4aa14cb400",
+     "record_hash": "23be6d335f6c1d3ddc98a25192e86de11b1bb192ca8960c18d7a948501b90139",
+     "seq": 8,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317203
+    },
+    "record": {
+     "author_key_id": "k_78d0eb34ad2329171074ae8b",
+     "author_time": 1796317203,
+     "body": {
+      "claim_ref": {
+       "chain_id": "adapter",
+       "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+       "seq": 12
+      },
+      "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+      "input_digest": "aa71111a213964c6f53413c232dcacf57f39b4bdadefce82da728b89bae1e96a",
+      "observer_id": "k_78d0eb34ad2329171074ae8b",
+      "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+      "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+      "snapshot_cursor": 4,
+      "source_id": "mock-provider",
+      "source_type": "provider_ledger",
+      "verdict": "CORROBORATED",
+      "window": {
+       "end": 1796317203,
+       "start": 1796317202
+      }
+     },
+     "chain_id": "observations",
+     "kind": "observation",
+     "prev_hash": "65abfcd45e4d2f672699e9f756d6b705ba4630d6880edfd32bc371941053f0c4",
+     "record_hash": "23be6d335f6c1d3ddc98a25192e86de11b1bb192ca8960c18d7a948501b90139",
+     "seq": 8,
+     "signature": "07423ac688aa566fb485f30ee946625b62888a3d74f1958224a0a7c2d0efdfc68e996737ffd5476b759ea7906138d44a77037f6e8bca7ae369ab5cabdb51510f"
+    }
+   }
+  ],
+  "transitions": [
+   {
+    "ack": {
+     "chain_id": "transitions",
+     "cosignature": "63290477d0aafe80f3181262c7989fe19106f889d39c79457c117105a674339d003124836de3797d36e57f8a9b7958f068f05fbcc95c0512c7c75fab3f76bb03",
+     "record_hash": "2242b7c0af00d9e3d53f06a9864d2899e05ae430470921b0f928f693a8e6a004",
+     "seq": 1,
+     "witness_key_id": "k_010dbea522f6f07ab3e37dff",
+     "witness_receive_time": 1796317100
+    },
+    "record": {
+     "author_key_id": "k_92873d3a2acfaca6957666da",
+     "author_time": 1796317100,
+     "body": {
+      "anchor": 1796317100,
+      "capability_id": "cap-1",
+      "policy_hash": "a20d3c80ab6c230aaeba4d1cbb2bf074fb12e48f0cf86cbaf83a629a85764318",
+      "run_id": "final-20261203-172208"
+     },
+     "chain_id": "transitions",
+     "kind": "register",
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "record_hash": "2242b7c0af00d9e3d53f06a9864d2899e05ae430470921b0f928f693a8e6a004",
+     "seq": 1,
+     "signature": "e64a33d8fc97a87dbb69a2f7016854cdc280b37b78326efb565bcc51737cbbba7d0d3a7f97b5a9b3190be3ab3d077fa23baa1b47904d9e5f380111f107c7210b"
+    }
+   }
+  ]
+ },
+ "exported_time": 1796317222,
+ "format": "wane-witness-export-1"
+}

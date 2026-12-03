@@ -1,3 +1,4 @@
+"""Run the X1 experiment matrix. Prints tables and writes results.json / results.txt."""
 import json
 import sys
 import time

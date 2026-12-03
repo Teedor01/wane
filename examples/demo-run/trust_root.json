@@ -1,0 +1,34 @@
+{
+ "format": "wane-trust-root-1",
+ "roles": {
+  "adapter": {
+   "key_id": "k_48f2afdc26db5cb84a546fd5",
+   "public_key": "c48fba5477d40482dacc63bfe442e38d571c5f180157bb64ddd405c29d2a16a7"
+  },
+  "approver": {
+   "key_id": "k_3d08fec40631e55e2d355f09",
+   "public_key": "9fc44e2f7a6a23984d83809194d4aa2e114454e7f9b55a92ae1ba7474b194bfb"
+  },
+  "observer": {
+   "key_id": "k_78d0eb34ad2329171074ae8b",
+   "public_key": "ce6552ed7c5b78b798a6f15e79f4f32578fd918fa635c079224f88def0fa3c28"
+  },
+  "policy_authority": {
+   "key_id": "k_19af4b2ecf9c457d5b1fda56",
+   "public_key": "b09aa811330e0faff6b7640e76a293d5c93fe7faeda3202fa909dc5f9f07a062"
+  },
+  "provider_statement": {
+   "key_id": "k_cd21577aff9f73f3a0919cd7",
+   "public_key": "d87e47fb60ddaa0e6089df04d1b09be07b503bf18d2e453f72f60913f29302ec"
+  },
+  "signer": {
+   "key_id": "k_92873d3a2acfaca6957666da",
+   "public_key": "112ab90cabe6d0b6ed726efd553782a9a3609a48101dbe026050d569e521eedb"
+  },
+  "witness": {
+   "key_id": "k_010dbea522f6f07ab3e37dff",
+   "public_key": "7b9ddceae4ed45870cd615d4d5bb9602e010c98a0fb1d729a6964c44634e7249"
+  }
+ },
+ "trust_root_hash": "d6013e7f12ab19277d24ade066c4b3c9a4e0c91c2d19ea5e0dd8bae16f7f0c14"
+}

@@ -1,0 +1,82 @@
+{
+ "run_id": "wane-demo-20261202",
+ "log": [
+  {
+   "label": "charge 500",
+   "http": 200,
+   "response": {
+    "status": "accepted",
+    "retry": false,
+    "decision_seq": 1,
+    "result_seq": 2,
+    "operation_id": "op-1",
+    "amount": 500,
+    "provider_status": "committed",
+    "idempotency_ref": "idem-0c93dbea99a013341402751c0b5e3895274f46b4"
+   }
+  },
+  {
+   "label": "charge 1200",
+   "http": 200,
+   "response": {
+    "status": "accepted",
+    "retry": false,
+    "decision_seq": 3,
+    "result_seq": 4,
+    "operation_id": "op-2",
+    "amount": 1200,
+    "provider_status": "committed",
+    "idempotency_ref": "idem-ffd5275489268aab59770a7352f1cb8d7a7e6043"
+   }
+  },
+  {
+   "label": "identical retry of the first request",
+   "http": 200,
+   "response": {
+    "status": "accepted",
+    "retry": true,
+    "decision_seq": 1,
+    "result_seq": 2,
+    "operation_id": "op-1",
+    "amount": 500,
+    "provider_status": "committed",
+    "idempotency_ref": "idem-0c93dbea99a013341402751c0b5e3895274f46b4"
+   }
+  },
+  {
+   "label": "refund 300",
+   "http": 200,
+   "response": {
+    "status": "accepted",
+    "retry": false,
+    "decision_seq": 5,
+    "result_seq": 6,
+    "operation_id": "op-3",
+    "amount": 300,
+    "provider_status": "committed",
+    "idempotency_ref": "idem-83d15414d11b5d702d62d496607630701357228e"
+   }
+  },
+  {
+   "label": "over-limit charge 60000",
+   "http": 403,
+   "response": {
+    "status": "refused",
+    "retry": false,
+    "decision_seq": 7,
+    "reasons": [
+     "spend_cap: 60000 exceeds the limit 50000"
+    ]
+   }
+  },
+  {
+   "label": "replayed nonce with a different request",
+   "http": 409,
+   "response": {
+    "status": "rejected",
+    "code": "replay",
+    "detail": "this nonce was already used"
+   }
+  }
+ ]
+}

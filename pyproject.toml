@@ -1,0 +1,16 @@
+[project]
+name = "wane"
+version = "0.1.0"
+description = "Wane: capabilities that lose power on a schedule, with evidence levels that never overstate what was proven."
+requires-python = ">=3.12"
+dependencies = ["cryptography>=46,<52", "PyJWT>=2.10,<3"]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: long-running property or crash-injection tests",
+  "docker: needs a running Docker daemon and Docker Compose",
+]

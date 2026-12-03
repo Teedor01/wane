@@ -20,8 +20,15 @@ SERVICE_UID, AGENT_UID = 10001, 10002
 def _own(path, uid, mode):
     try:
         os.chown(path, uid, uid)
-    except PermissionError:
-        pass                                           # not root: files stay owned by the invoking user (fine for non-container use)
+    except (PermissionError, AttributeError):
+        # Not root or not on a POSIX FS: chown silently fails.  Widen the mode so the
+        # target container UID can still read the file.  Production (run as root) chowns
+        # successfully and the tight mode is preserved; test/CI environments use group+other
+        # read instead of relying on ownership.
+        if mode == 0o400:
+            mode = 0o444
+        elif mode == 0o700:
+            mode = 0o755
     os.chmod(path, mode)
 
 

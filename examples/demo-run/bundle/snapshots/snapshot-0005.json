@@ -1,0 +1,36 @@
+{
+ "complete_through_cursor": 3,
+ "created_time": 1796317156,
+ "cursor": 3,
+ "digest": "2253f196d4774d16fff48e4b77023073fab340df3b7a5bf34681cc2dd80e575e",
+ "entries": [
+  {
+   "amount": 500,
+   "cursor": 1,
+   "idempotency_ref": "idem-0c93dbea99a013341402751c0b5e3895274f46b4",
+   "operation_id": "op-1",
+   "status": "committed",
+   "time": 1796317107
+  },
+  {
+   "amount": 1200,
+   "cursor": 2,
+   "idempotency_ref": "idem-ffd5275489268aab59770a7352f1cb8d7a7e6043",
+   "operation_id": "op-2",
+   "status": "committed",
+   "time": 1796317107
+  },
+  {
+   "amount": 300,
+   "cursor": 3,
+   "idempotency_ref": "idem-83d15414d11b5d702d62d496607630701357228e",
+   "operation_id": "op-3",
+   "status": "committed",
+   "time": 1796317107
+  }
+ ],
+ "format": "wane-provider-snapshot-1",
+ "provider_id": "mock-provider",
+ "signature": "1b4c367cde1870b0605e71b2bd66aba2ca3cbaabd64da6d68a9a8c9e50cd8d94bf28b36f04779671de46db79c77987ef28abd26dbea806aa5a45a635d949900c",
+ "signing_key_id": "k_cd21577aff9f73f3a0919cd7"
+}

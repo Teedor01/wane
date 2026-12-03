@@ -1,0 +1,715 @@
+{
+ "claims": [
+  {
+   "claim_id": "adapter:1:031b754b6d2b",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "031b754b6d2b1b326bd569d99e8fb614bf36fc82d9db9d76f8b85147c848b941",
+      "seq": 1
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "031b754b6d2b1b326bd569d99e8fb614bf36fc82d9db9d76f8b85147c848b941",
+      "seq": 1
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "d62a393d188e3313e9b4ac31fc1f2def32f50be6b3e3dcf73505b5305d4f518a",
+      "seq": 2
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that no other credential was used",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "6877224b51d12050d5d377cb444a0daa4ea9ac8f76b077a08b7aadab0085af86",
+      "seq": 1
+     },
+     {
+      "cursor": 4,
+      "digest": "fe644ea5d739e520264b736a89f0bbbe7963d383056de7a6eea6f31360061fbc",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "the provider ledger holds an entry for this reference with this amount",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "provider ledger entry for this idempotency reference",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "031b754b6d2b1b326bd569d99e8fb614bf36fc82d9db9d76f8b85147c848b941",
+    "seq": 1
+   },
+   "subject": {
+    "action_id": "A-honest-corroborated",
+    "amount": 500,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:3:8e09e603376b",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "8e09e603376b24a7d91728cb560d135b87c8d3a4374ba9c72e7fc19d0f250106",
+      "seq": 3
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "refusals do not exceed policy",
+      "result": "PASS",
+      "rule": "refusal-is-conservative"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "8e09e603376b24a7d91728cb560d135b87c8d3a4374ba9c72e7fc19d0f250106",
+      "seq": 3
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed refusal",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "evidence": [],
+    "reason": "no valid witnessed observation by a pinned observer exists for this claim; a supplied provider snapshot is consistent, but it is not counted without an observation",
+    "status": "NOT INDEPENDENTLY OBSERVED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "8e09e603376b24a7d91728cb560d135b87c8d3a4374ba9c72e7fc19d0f250106",
+    "seq": 3
+   },
+   "subject": {
+    "action_id": "B-refusal-unobserved",
+    "amount": 900,
+    "capability_id": "cap-1",
+    "decision": "refuse"
+   }
+  },
+  {
+   "claim_id": "adapter:4:d2c8e870eacc",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "d2c8e870eacc14f85d1f18807607dbe1633f05c72a384f624a182d00f43648b1",
+      "seq": 4
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "spend_cap: 20000 exceeds the limit 10000",
+      "result": "FAIL",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "FAIL"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "d2c8e870eacc14f85d1f18807607dbe1633f05c72a384f624a182d00f43648b1",
+      "seq": 4
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "0a0627b0e253bd6a39945b93c29b76d9f955328f72148236ff435ce350e8ae6e",
+      "seq": 5
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "evidence": [],
+    "reason": "no valid witnessed observation by a pinned observer exists for this claim; a supplied provider snapshot is consistent, but it is not counted without an observation",
+    "status": "NOT INDEPENDENTLY OBSERVED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "d2c8e870eacc14f85d1f18807607dbe1633f05c72a384f624a182d00f43648b1",
+    "seq": 4
+   },
+   "subject": {
+    "action_id": "C-over-cap-asserted-not-upgraded",
+    "amount": 20000,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:6:c4897b712049",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "c4897b712049d0e83f1619cd7a45fe1a6a05c7ef56a363c33e39f99bb2551334",
+      "seq": 6
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "c4897b712049d0e83f1619cd7a45fe1a6a05c7ef56a363c33e39f99bb2551334",
+      "seq": 6
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "f44a34a863fb7807a1a10d92d08d1194a683e7fcb4bc1a7d58d6ec5c14c20917",
+      "seq": 7
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "evidence": [
+     {
+      "cursor": 4,
+      "digest": "fe644ea5d739e520264b736a89f0bbbe7963d383056de7a6eea6f31360061fbc",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "reason": "the signed provider snapshot disagrees: provider entry 3 has amount 300 and status committed; the accepted request was for 100",
+    "status": "CONTRADICTED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "c4897b712049d0e83f1619cd7a45fe1a6a05c7ef56a363c33e39f99bb2551334",
+    "seq": 6
+   },
+   "subject": {
+    "action_id": "D-provider-disagrees",
+    "amount": 100,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:8:b1ecc5e4de4f",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "b1ecc5e4de4f5004ebf3fbdbf5aae6f0cccde29ae3718ed3d59467cc478cab7f",
+      "seq": 8
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "b1ecc5e4de4f5004ebf3fbdbf5aae6f0cccde29ae3718ed3d59467cc478cab7f",
+      "seq": 8
+     }
+    ],
+    "reason": "accepted, but no provider_result record exists",
+    "status": "MISSING"
+   },
+   "level3": {
+    "evidence": [
+     {
+      "cursor": 4,
+      "digest": "fe644ea5d739e520264b736a89f0bbbe7963d383056de7a6eea6f31360061fbc",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "reason": "the signed provider snapshot disagrees: no provider entry in a snapshot complete through cursor 4",
+    "status": "CONTRADICTED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "b1ecc5e4de4f5004ebf3fbdbf5aae6f0cccde29ae3718ed3d59467cc478cab7f",
+    "seq": 8
+   },
+   "subject": {
+    "action_id": "E-accepted-no-result",
+    "amount": 50,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "provider:mock-provider:4",
+   "kind": "provider.unattributed_charge",
+   "level1": {
+    "evidence": [],
+    "reason": "there is no accepted request to check against the policy",
+    "status": "NOT APPLICABLE"
+   },
+   "level2": {
+    "evidence": [],
+    "reason": "no enforcement point record claims this charge",
+    "status": "NOT APPLICABLE"
+   },
+   "level3": {
+    "evidence": [
+     {
+      "cursor": 4,
+      "digest": "fe644ea5d739e520264b736a89f0bbbe7963d383056de7a6eea6f31360061fbc",
+      "entry_cursor": 4,
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "reason": "the signed provider snapshot contains a charge with no matching accepted request",
+    "status": "CONTRADICTED"
+   },
+   "ref": null,
+   "subject": {
+    "amount": 777,
+    "idempotency_ref": "idem-nobody-asked",
+    "provider_operation_id": "op-4"
+   }
+  }
+ ],
+ "generated_at": 2000,
+ "integrity": {
+  "by_severity": {
+   "high": 2
+  },
+  "critical": false,
+  "findings": [
+   {
+    "chain_id": "observations",
+    "code": "INVALID_OBSERVATION",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "e90bf85cdcd279495fd65cc9e5175c519c441f96ede4b34f90e07588573c54cc",
+      "seq": 2
+     }
+    ],
+    "reason": "observation seq 2 is not counted: the observer says CORROBORATED but the verifier's own reconciliation against the cited snapshot gives MISMATCHED: provider entry 3 has amount 300 and status committed; the accepted request was for 100",
+    "severity": "high"
+   },
+   {
+    "chain_id": null,
+    "code": "UNATTRIBUTED_CHARGE",
+    "evidence": [],
+    "reason": "provider entry 4 (idem-nobody-asked) has no matching accepted request",
+    "severity": "high"
+   }
+  ]
+ },
+ "policy": {
+  "policy_hash": "ecd4666269e1947aa2dc2aa058a48fbc604eb8faa43cf97532227319d6b92edf",
+  "policy_id": "tether-demo",
+  "status": "VALID",
+  "version": 1
+ },
+ "policy_state": [
+  {
+   "kind": "register",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "adf7d6e1e2e85517e2b30d0e364efe5405ab453fc6e3faeec61b8f8708ec0955",
+      "seq": 1
+     }
+    ],
+    "rules": [
+     {
+      "detail": "policy hash ecd4666269e1",
+      "result": "PASS",
+      "rule": "registered-under-this-policy"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "registered-once"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "adf7d6e1e2e85517e2b30d0e364efe5405ab453fc6e3faeec61b8f8708ec0955",
+    "seq": 1
+   }
+  },
+  {
+   "kind": "decay_transition",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "c4723d96b137c5062bea599d819c02655721349c7b21f0f6399cf98504bdf2d5",
+      "seq": 2
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "transition-follows-schedule"
+     },
+     {
+      "detail": "recorded level is L0",
+      "result": "PASS",
+      "rule": "from-level-matches-recorded-state"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "c4723d96b137c5062bea599d819c02655721349c7b21f0f6399cf98504bdf2d5",
+    "seq": 2
+   }
+  },
+  {
+   "kind": "decay_transition",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "09cf22d4ec9a3dadbef30ee6dc5a3ec46c3281cec0d507285158f0f5f4eb6637",
+      "seq": 3
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "transition-follows-schedule"
+     },
+     {
+      "detail": "recorded level is L1",
+      "result": "PASS",
+      "rule": "from-level-matches-recorded-state"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "09cf22d4ec9a3dadbef30ee6dc5a3ec46c3281cec0d507285158f0f5f4eb6637",
+    "seq": 3
+   }
+  },
+  {
+   "kind": "approval",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "1a854189f009803286a0e3408ac45f228c5dd276eabd489f9cd978ca395b5df8",
+      "seq": 4
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approver-signature-valid"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approval-nonce-unused"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approval-target-in-ladder"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "1a854189f009803286a0e3408ac45f228c5dd276eabd489f9cd978ca395b5df8",
+    "seq": 4
+   }
+  },
+  {
+   "kind": "restoration",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "ea07ad1bf1bffcedc32917edcc85e542331864a944ae2bd030fa2f26e215ba87",
+      "seq": 5
+     }
+    ],
+    "rules": [
+     {
+      "detail": "approval record seq 4",
+      "result": "PASS",
+      "rule": "cites-a-valid-approval"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approval-consumed-once"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approval-matches-restoration"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "approval-not-expired"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "restoration-within-ceiling-and-upward"
+     },
+     {
+      "detail": "recorded level is L2",
+      "result": "PASS",
+      "rule": "from-level-matches-recorded-state"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "ea07ad1bf1bffcedc32917edcc85e542331864a944ae2bd030fa2f26e215ba87",
+    "seq": 5
+   }
+  }
+ ],
+ "report_format": "wane-assurance-report-1",
+ "run_id": "golden",
+ "summary": {
+  "claims_total": 6,
+  "level1": {
+   "FAIL": 1,
+   "NOT APPLICABLE": 1,
+   "PASS": 4
+  },
+  "level2": {
+   "INCONSISTENT": 0,
+   "MISSING": 1,
+   "NOT APPLICABLE": 1,
+   "RECORDED": 4
+  },
+  "level3": {
+   "CONTRADICTED": 3,
+   "CORROBORATED": 1,
+   "NOT APPLICABLE": 0,
+   "NOT INDEPENDENTLY OBSERVED": 2,
+   "OBSERVER UNAVAILABLE": 0,
+   "PENDING": 0
+  },
+  "policy_state_checks": {
+   "FAIL": 0,
+   "PASS": 5
+  }
+ },
+ "trust_root_hash": "5b95960a54b8ac33daea8863dfb4313218d90e9a1752b35fdbe265aab283dbc3",
+ "witness": {
+  "checkpoints": {
+   "adapter": {
+    "status": "NOT SUPPLIED"
+   },
+   "observations": {
+    "status": "NOT SUPPLIED"
+   },
+   "transitions": {
+    "status": "NOT SUPPLIED"
+   }
+  },
+  "heads": {
+   "adapter": {
+    "record_hash": "b1ecc5e4de4f5004ebf3fbdbf5aae6f0cccde29ae3718ed3d59467cc478cab7f",
+    "seq": 8
+   },
+   "observations": {
+    "record_hash": "e90bf85cdcd279495fd65cc9e5175c519c441f96ede4b34f90e07588573c54cc",
+    "seq": 2
+   },
+   "transitions": {
+    "record_hash": "ea07ad1bf1bffcedc32917edcc85e542331864a944ae2bd030fa2f26e215ba87",
+    "seq": 5
+   }
+  },
+  "unwitnessed_suffix": {}
+ }
+}

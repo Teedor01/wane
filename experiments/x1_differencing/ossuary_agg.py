@@ -1,3 +1,16 @@
+"""Minimal simulation of an Ossuary aggregate store plus the attacker's channels.
+
+Store: SQLite with a `records` table (ciphertext placeholders, monotonic rowids) and an `agg` table
+(one row per decade bucket). Ingestion inserts a record; a flush policy decides when pending
+increments are applied to `agg`.
+
+Channels the attacker can read after the fact (no AES involved):
+  final     the persisted histogram at the end
+  release   histograms the app published every r ingestions
+  snap      copies of the db (+wal) files taken every s ingestions (volume snapshots)
+  wal       every agg page image found in the live -wal file, including stale frames
+  main      the agg page in the main db file (last checkpointed state)
+"""
 import math
 import os
 import random
@@ -12,6 +25,7 @@ NB = len(PRIOR)
 PRIOR_ORDER = sorted(range(NB), key=lambda b: -PRIOR[b])  # tie-break order for guesses
 
 
+# ---------- SQLite page parsing (table b-tree leaf, no overflow) ----------
 
 def _varint(buf, pos):
     v = 0

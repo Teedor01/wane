@@ -1,3 +1,4 @@
+"""X3 core: a signed hash-chained log, two witness designs, and the checkers. Small on purpose."""
 import copy
 import hashlib
 import json
@@ -51,7 +52,7 @@ def rec_ok(rec, pub):
 class Signer:
     def __init__(self, key):
         self.key, self.records = key, []
-        self.last_witnessed_head = None   
+        self.last_witnessed_head = None   # what this signer believes the witness holds (V1)
 
     def head(self):
         return self.records[-1]["hash"] if self.records else GENESIS
@@ -76,6 +77,7 @@ class Signer:
         self.records = copy.deepcopy(records)
 
 
+# ------------------------------------------------------------------ V1: the v0.2 witness (checkpoints only)
 
 def cp_msg(cp):
     return canon({"seq": cp["seq"], "head": cp["head"], "prev_head": cp["prev_head"]})
@@ -136,6 +138,7 @@ class WitnessV1:
         return [self.cps[s] for s in sorted(self.cps)]
 
 
+# ------------------------------------------------------------------ V2: the proposed witness (receives every record)
 
 class WitnessV2:
     name = "V2"

@@ -1,3 +1,4 @@
+"""Run the X3 attacks against witness V1 (v0.2) and V2 (records) and print the outcome matrix."""
 import copy
 import json
 import os
@@ -63,6 +64,7 @@ def verify(c, log):
     return full_verify(log, c.sk.pub, c.wk.pub, c.design, c.W.artifacts())
 
 
+# ------------------------------------------------------------------ attacks
 
 def a1(design):
     c = setup(design)
@@ -201,8 +203,8 @@ def a8_durable(design):
     try:
         path = os.path.join(d, "w.json")
         c = setup(design, n=10, path=path)
-        c.W = make_witness(design, c.wk, c.sk.pub, path)           
-        B = c.signer.branch(9, [{"B": 0}])                         
+        c.W = make_witness(design, c.wk, c.sk.pub, path)           # restart: reload durable state
+        B = c.signer.branch(9, [{"B": 0}])                         # conflicts at seq 9
         res = submit_log(c, B[9:] if design == "V2" else B)
         return dict(prevented=not any(r[0] for r in res), detected=bool(verify(c, B)), rp_fooled=fooled(c, c.honest),
                     notes="after restart the witness replied: %s" % res[0][1])
@@ -212,9 +214,9 @@ def a8_durable(design):
 
 def a8_state_lost(design):
     c = setup(design, n=10)
-    old_artifacts = copy.deepcopy(c.W.artifacts())                 
-    c.W = make_witness(design, c.wk, c.sk.pub)                     
-    B = c.signer.branch(0, [{"B": i} for i in range(13)])          
+    old_artifacts = copy.deepcopy(c.W.artifacts())                 # saved by a careful party before the loss
+    c.W = make_witness(design, c.wk, c.sk.pub)                     # state lost: a new, empty witness with the same key
+    B = c.signer.branch(0, [{"B": i} for i in range(13)])          # a completely different history
     if design == "V2":
         res = [c.W.submit(r) for r in B]
     else:

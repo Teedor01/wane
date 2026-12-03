@@ -1,0 +1,11 @@
+{
+ "complete_through_cursor": 0,
+ "created_time": 1796317106,
+ "cursor": 0,
+ "digest": "2ba64f5fe4a5d42f52fb0fca74725ced6cafde70138340c80aff62944accfc87",
+ "entries": [],
+ "format": "wane-provider-snapshot-1",
+ "provider_id": "mock-provider",
+ "signature": "6e67f1b765a73ab23a9b09bbcd2f971088b9cbf6413e4a34b4adf4944d21b15be51f7c52d7675154ff6765035cde6d04f8078ebaad27e2224b6f9e61ef06880e",
+ "signing_key_id": "k_cd21577aff9f73f3a0919cd7"
+}

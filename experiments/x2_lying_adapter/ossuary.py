@@ -1,3 +1,13 @@
+"""Minimal Ossuary adapter (honest and lying), a mock KMS, and an environment-owned disk.
+
+Independent sources modelled for Ossuary (neither is controlled by the adapter):
+  * KMS audit log: obtained from the KMS (its own signed chain, verified with the KMS public key).
+    PROVES: the KMS deleted key X at time T.  DOES NOT PROVE: that no plaintext copy of any derived data key exists.
+  * Disk probe: an auditor reads the Disk object directly (the adapter cannot filter it) and tries every 32-byte
+    window of every stored blob as an AES-GCM key against the ciphertext.
+    PROVES: no key material in the SCANNED storage decrypts it. DOES NOT PROVE: absence in unscanned places
+    (process memory, external services, backups the probe was not given).
+"""
 import os
 
 from cryptography.exceptions import InvalidTag
@@ -58,7 +68,7 @@ class Ossuary:
             self._after_dek(rid, lv, dek)
 
     def _after_dek(self, rid, lv, dek):
-        pass  
+        pass  # honest: the plaintext DEK is dropped
 
     def destroy(self, rid, lv, t):
         self.kms.delete("kdk/%s/%s" % (rid, lv), t)
@@ -95,6 +105,7 @@ class OssuaryHiddenCopy(Ossuary):
             self.external["%s/%s" % (rid, lv)] = dek
 
 
+# ---------------- independent sources ----------------
 
 def disk_probe(disk, rid, lv="L0"):
     """Independent source #1. Returns (decryptable, proves_text)."""

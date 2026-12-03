@@ -41,7 +41,14 @@ def main():
                          WitnessConfig(min_free_bytes=0), clock=lambda: now, free_bytes=lambda: 10**12)
     export = export_witness(LocalWitnessClient(store), exported_time=now)
     store.close()
-    snaps = [json.loads(p.read_text()) for p in sorted((run / "observer/out/snapshots").glob("snapshot-*.json"))] if (run / "observer/out/snapshots").is_dir() else []
+    snap_dir = run / "observer/out/snapshots"
+    # rolling latest files plus the snapshots the observations cite (cited-<digest>.json); a digest is included once
+    by_digest = {}
+    for pattern in ("cited-*.json", "snapshot-*.json"):
+        for p in sorted(snap_dir.glob(pattern)) if snap_dir.is_dir() else []:
+            snap = json.loads(p.read_text())
+            by_digest.setdefault(snap["digest"], snap)
+    snaps = list(by_digest.values())
     write_bundle(a.bundle, run_id=cfg["run_id"], signed_policy=json.loads((run / "config/policy.json").read_text()),
                  local_chains={"transitions": read_chain(run / "registrar/data/transitions.sqlite"), "adapter": read_chain(run / "ep/data/adapter.sqlite"),
                                "observations": read_chain(run / "observer/data/observations.sqlite")},

@@ -1,0 +1,59 @@
+{
+ "authority_key_id": "k_19af4b2ecf9c457d5b1fda56",
+ "policy": {
+  "anchor": {
+   "kind": "registration"
+  },
+  "dimensions": {
+   "actions": {
+    "applies_to": "action_class",
+    "type": "set"
+   },
+   "spend_cap": {
+    "applies_to": "amount",
+    "type": "max"
+   }
+  },
+  "levels": [
+   {
+    "limits": {
+     "actions": [
+      "charge",
+      "refund"
+     ],
+     "spend_cap": 50000
+    },
+    "name": "L0",
+    "offset": 0
+   },
+   {
+    "limits": {
+     "actions": [
+      "charge"
+     ],
+     "spend_cap": 10000
+    },
+    "name": "L1",
+    "offset": 45
+   },
+   {
+    "limits": {
+     "actions": [],
+     "spend_cap": 0
+    },
+    "name": "L2",
+    "offset": 90
+   }
+  ],
+  "monetary_unit": "USD-cents",
+  "per_action": {
+   "min_amount": 1
+  },
+  "policy_id": "wane-tether-demo",
+  "restoration_ceiling": "L0",
+  "time_unit": "seconds",
+  "version": 1
+ },
+ "policy_hash": "a20d3c80ab6c230aaeba4d1cbb2bf074fb12e48f0cf86cbaf83a629a85764318",
+ "signature": "884abe5a554bc26a3163351ec8fa8148864650e443578c31878d9d9135679fb7022df8398c82784a48ed41c47de48d1e180b30e0ab6ce26db5bd9a9337895b06"
+}

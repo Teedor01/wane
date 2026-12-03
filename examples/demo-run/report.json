@@ -1,0 +1,829 @@
+{
+ "claims": [
+  {
+   "claim_id": "adapter:1:dda09ac7775a",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+      "seq": 1
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+      "seq": 1
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "e760fb143e483ddb64a867cf34b7d6d03aaeec06aee48c1ca023553de002fb25",
+      "seq": 2
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "ad13c31d142f9fc6948c630779e30ecbb6621521ba922c2fc93984ee448d9725",
+      "seq": 1
+     },
+     {
+      "cursor": 3,
+      "digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: provider ledger entry 1 agrees on reference and amount",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "dda09ac7775a7ae4ebbb4780bc070a1b988a5fa1e81c7334a4e69d4c961983ec",
+    "seq": 1
+   },
+   "subject": {
+    "action_id": "agent-r-1",
+    "amount": 500,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:3:cbe834e8b7f3",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+      "seq": 3
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+      "seq": 3
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "7645096978e7c27d67478f2fbbcf7c02e0e80f46839131525f98b8772a1ec071",
+      "seq": 4
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "f454c59f40c8e6a5db5b27902bcf1c688720185b1cbb0ddce14e1b7e24088ce3",
+      "seq": 2
+     },
+     {
+      "cursor": 3,
+      "digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: provider ledger entry 2 agrees on reference and amount",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "cbe834e8b7f3b4bc14df854e8d241b44e9d1f0eb0c7b3d3ff24285e6ddcfeae9",
+    "seq": 3
+   },
+   "subject": {
+    "action_id": "agent-r-2",
+    "amount": 1200,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:5:5726c0f29170",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+      "seq": 5
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+      "seq": 5
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "fe93dace860789a93a8c04e6185587a0ab4f3fb082d82f14792363e5f2b804e7",
+      "seq": 6
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "9ec5e568ec9460295352d52e42f0cfcb313da81e793d9b604eb0944344f31c45",
+      "seq": 3
+     },
+     {
+      "cursor": 3,
+      "digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: provider ledger entry 3 agrees on reference and amount",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "5726c0f29170857435bc613289e8e17ee3c758af7fc9a9099a51eab40b3c5482",
+    "seq": 5
+   },
+   "subject": {
+    "action_id": "agent-r-4",
+    "amount": 300,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:7:6e0984ef1051",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+      "seq": 7
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L0, due L0",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "refusals do not exceed policy",
+      "result": "PASS",
+      "rule": "refusal-is-conservative"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+      "seq": 7
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed refusal",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "1e2668fc359c0bdf3ef99f61eb99e15e8283a3ad9d1d8d3e077934ba6b1c826a",
+      "seq": 4
+     },
+     {
+      "cursor": 3,
+      "digest": "dcedbecde1895fe420ee5abd21d6a59c9d64cf97d7f403a469871c645671e7b2",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 3 (refusal: no provider entry exists for this reference in that snapshot)",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 3 (complete_through_cursor 3)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "6e0984ef10517950e1a70eb2e44923c6fde6f735bba1e91a2a871cec3ca88108",
+    "seq": 7
+   },
+   "subject": {
+    "action_id": "agent-r-5",
+    "amount": 60000,
+    "capability_id": "cap-1",
+    "decision": "refuse"
+   }
+  },
+  {
+   "claim_id": "adapter:8:60f9f044e90b",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+      "seq": 8
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "refusals do not exceed policy",
+      "result": "PASS",
+      "rule": "refusal-is-conservative"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+      "seq": 8
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed refusal",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "0e70a5e85779f2a30946d3c02db1bc955674887b181db6c48b517704aa995155",
+      "seq": 5
+     },
+     {
+      "cursor": 4,
+      "digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "60f9f044e90be17396de1cead395fc3ba41306dec07b837cd3b03140a6bf68e9",
+    "seq": 8
+   },
+   "subject": {
+    "action_id": "agent-r-7",
+    "amount": 20000,
+    "capability_id": "cap-1",
+    "decision": "refuse"
+   }
+  },
+  {
+   "claim_id": "adapter:9:52496a83a1f3",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+      "seq": 9
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "refusals do not exceed policy",
+      "result": "PASS",
+      "rule": "refusal-is-conservative"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+      "seq": 9
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed refusal",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "455afac385708efd0cbb96c2bf3bb42c85fc400eb9f2ea1aa17f1cdf6cf444a5",
+      "seq": 6
+     },
+     {
+      "cursor": 4,
+      "digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "52496a83a1f3dbfbba80d19b72aa968278816cd9de7a66a2b55e353f92005186",
+    "seq": 9
+   },
+   "subject": {
+    "action_id": "agent-r-8",
+    "amount": 100,
+    "capability_id": "cap-1",
+    "decision": "refuse"
+   }
+  },
+  {
+   "claim_id": "adapter:10:bc91de2016a3",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+      "seq": 10
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L1, due L1",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "accepted-request-within-limits-of-the-level-due"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+      "seq": 10
+     },
+     {
+      "chain_id": "adapter",
+      "record_hash": "08ad9213657a319aff87113c1cc055f5f9cbd7f5539a6bd88b081a92427c554d",
+      "seq": 11
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed decision and a matching provider result",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "65abfcd45e4d2f672699e9f756d6b705ba4630d6880edfd32bc371941053f0c4",
+      "seq": 7
+     },
+     {
+      "cursor": 4,
+      "digest": "26f34d2cc45e0506dd90412200dcb8344216f084f2a961e69e2c35aeec1e0baf",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: provider ledger entry 4 agrees on reference and amount",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "bc91de2016a3ce775095552a8d7631ee35ffbfd08520a2a3f136218733ade191",
+    "seq": 10
+   },
+   "subject": {
+    "action_id": "agent-r-9",
+    "amount": 5000,
+    "capability_id": "cap-1",
+    "decision": "accept"
+   }
+  },
+  {
+   "claim_id": "adapter:12:e9f55dfcc493",
+   "kind": "tether.decision",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+      "seq": 12
+     }
+    ],
+    "rules": [
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "capability-registered-at-effective-time"
+     },
+     {
+      "detail": "first seen at adapter seq None",
+      "result": "PASS",
+      "rule": "request-nonce-unique"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "effective-time-monotonic"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "clock-mark-covers-effective-time"
+     },
+     {
+      "detail": "recorded L2, due L2",
+      "result": "PASS",
+      "rule": "policy-level-tag-matches-schedule"
+     },
+     {
+      "detail": "refusals do not exceed policy",
+      "result": "PASS",
+      "rule": "refusal-is-conservative"
+     }
+    ],
+    "status": "PASS"
+   },
+   "level2": {
+    "evidence": [
+     {
+      "chain_id": "adapter",
+      "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+      "seq": 12
+     }
+    ],
+    "reason": "adapter-asserted: the enforcement point recorded a witnessed refusal",
+    "status": "RECORDED"
+   },
+   "level3": {
+    "does_not_prove": "that the mock provider is itself honest or complete beyond its signed snapshot, that no other credential or provider exists, or anything about a real payment system",
+    "evidence": [
+     {
+      "chain_id": "observations",
+      "record_hash": "23be6d335f6c1d3ddc98a25192e86de11b1bb192ca8960c18d7a948501b90139",
+      "seq": 8
+     },
+     {
+      "cursor": 4,
+      "digest": "aa71111a213964c6f53413c232dcacf57f39b4bdadefce82da728b89bae1e96a",
+      "kind": "provider_snapshot",
+      "provider_id": "mock-provider"
+     }
+    ],
+    "proves": "MATCHED: no provider entry for this refused request in a snapshot complete through cursor 4 (refusal: no provider entry exists for this reference in that snapshot)",
+    "reason": "a pinned observer's witnessed observation, re-derived by the verifier against the provider snapshot it cites (pinned provider signature, digest, cursor continuity and reconciliation all checked)",
+    "scope": "signed mock-provider ledger snapshot through cursor 4 (complete_through_cursor 4)",
+    "status": "CORROBORATED"
+   },
+   "ref": {
+    "chain_id": "adapter",
+    "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+    "seq": 12
+   },
+   "subject": {
+    "action_id": "agent-r-10",
+    "amount": 100,
+    "capability_id": "cap-1",
+    "decision": "refuse"
+   }
+  }
+ ],
+ "generated_at": 1796317222,
+ "integrity": {
+  "by_severity": {},
+  "critical": false,
+  "findings": []
+ },
+ "policy": {
+  "policy_hash": "a20d3c80ab6c230aaeba4d1cbb2bf074fb12e48f0cf86cbaf83a629a85764318",
+  "policy_id": "wane-tether-demo",
+  "status": "VALID",
+  "version": 1
+ },
+ "policy_state": [
+  {
+   "kind": "register",
+   "level1": {
+    "evidence": [
+     {
+      "chain_id": "transitions",
+      "record_hash": "2242b7c0af00d9e3d53f06a9864d2899e05ae430470921b0f928f693a8e6a004",
+      "seq": 1
+     }
+    ],
+    "rules": [
+     {
+      "detail": "policy hash a20d3c80ab6c",
+      "result": "PASS",
+      "rule": "registered-under-this-policy"
+     },
+     {
+      "detail": "",
+      "result": "PASS",
+      "rule": "registered-once"
+     }
+    ],
+    "status": "PASS"
+   },
+   "ref": {
+    "chain_id": "transitions",
+    "record_hash": "2242b7c0af00d9e3d53f06a9864d2899e05ae430470921b0f928f693a8e6a004",
+    "seq": 1
+   }
+  }
+ ],
+ "report_format": "wane-assurance-report-1",
+ "run_id": "final-20261203-172208",
+ "summary": {
+  "claims_total": 8,
+  "level1": {
+   "FAIL": 0,
+   "NOT APPLICABLE": 0,
+   "PASS": 8
+  },
+  "level2": {
+   "INCONSISTENT": 0,
+   "MISSING": 0,
+   "NOT APPLICABLE": 0,
+   "RECORDED": 8
+  },
+  "level3": {
+   "CONTRADICTED": 0,
+   "CORROBORATED": 8,
+   "NOT APPLICABLE": 0,
+   "NOT INDEPENDENTLY OBSERVED": 0,
+   "OBSERVER UNAVAILABLE": 0,
+   "PENDING": 0
+  },
+  "policy_state_checks": {
+   "FAIL": 0,
+   "PASS": 1
+  }
+ },
+ "trust_root_hash": "d6013e7f12ab19277d24ade066c4b3c9a4e0c91c2d19ea5e0dd8bae16f7f0c14",
+ "witness": {
+  "checkpoints": {
+   "adapter": {
+    "status": "NOT SUPPLIED"
+   },
+   "observations": {
+    "status": "NOT SUPPLIED"
+   },
+   "transitions": {
+    "status": "NOT SUPPLIED"
+   }
+  },
+  "heads": {
+   "adapter": {
+    "record_hash": "e9f55dfcc4934cdbe5a66ea1f99d498bfe2c143372ef0b9465dc1b475b821240",
+    "seq": 12
+   },
+   "observations": {
+    "record_hash": "23be6d335f6c1d3ddc98a25192e86de11b1bb192ca8960c18d7a948501b90139",
+    "seq": 8
+   },
+   "transitions": {
+    "record_hash": "2242b7c0af00d9e3d53f06a9864d2899e05ae430470921b0f928f693a8e6a004",
+    "seq": 1
+   }
+  },
+  "unwitnessed_suffix": {}
+ }
+}

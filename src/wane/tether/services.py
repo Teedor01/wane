@@ -112,6 +112,27 @@ def cmd_ep():
     srv.serve_forever()
 
 
+def archive_snapshots(directory, res):
+    """Persist the snapshot behind an observer cycle.
+
+    `snapshot-<cursor>.json` is a rolling "latest" file and is overwritten every cycle. An observation cites the digest of the exact
+    snapshot it was made from (`input_digest`), and that snapshot differs from later ones (each has its own `created_time`), so on
+    every cycle that appended an observation the snapshot is also kept under its digest as `cited-<digest>.json` and never overwritten.
+    Cycles that add no observation add no file, so storage stays bounded.
+    """
+    snap = res.get("snapshot")
+    if snap is None:
+        return
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(snap, sort_keys=True)
+    (directory / ("snapshot-%06d.json" % snap["cursor"])).write_text(text)
+    if res.get("observations"):
+        cited = directory / ("cited-%s.json" % snap["digest"])
+        if not cited.exists():
+            cited.write_text(text)
+
+
 def cmd_observer():
     from wane.tether.observer import LedgerObserver
     from wane.tether.provider_service import ProviderClient
@@ -133,12 +154,32 @@ def cmd_observer():
     interval = float(_p("OBSERVE_INTERVAL", "2"))
     while True:
         res = obs.observe_once()
-        if res["snapshot"] is not None:
-            snap = res["snapshot"]
-            (out / "snapshots" / ("snapshot-%06d.json" % snap["cursor"])).write_text(json.dumps(snap, sort_keys=True))
+        archive_snapshots(out / "snapshots", res)
         (out / "observer_status.json").write_text(json.dumps({"status": res["status"], "time": int(time.time()), "new_observations": len(res["observations"]),
                                                               "unattributed": [u["idempotency_ref"] for u in res["unattributed"]]}))
         time.sleep(interval)
+
+
+def decay_phase(send, sleep, clock, start, offsets, margin=5):
+    """Make requests after each level boundary so the run itself shows authority shrinking with time.
+
+    `start` is when the agent began (the registration anchor is at or before it), so waiting until start + offset + margin means the
+    level due is at least that level. Whether a request is accepted or refused is decided by the enforcement point and judged by the
+    verifier from the signed policy; this only chooses requests that are valid at L0 but not at L1 or L2. Needs the gap between the
+    L1 and L2 offsets to exceed the margin plus the delay between registration and agent start.
+    """
+    def wait_until(offset):
+        remaining = start + offset + margin - clock()
+        if remaining > 0:
+            sleep(remaining)
+    if len(offsets) > 1:
+        wait_until(offsets[1])
+        send("after L1 due: charge 20000 (over the L1 cap)", 20000)
+        send("after L1 due: refund 100 (refund is not allowed at L1)", 100, cls="refund")
+        send("after L1 due: charge 5000 (still allowed at L1)", 5000)
+    if len(offsets) > 2:
+        wait_until(offsets[2])
+        send("after L2 due: charge 100 (nothing allowed at L2)", 100)
 
 
 def cmd_agent():
@@ -152,6 +193,7 @@ def cmd_agent():
     claims = jwt.decode(token, options={"verify_signature": False})
     _wait(ep_url + "/v1/health", "ep")
     ep, log, n = EPClient(ep_url), [], [0]
+    t_start = time.time()
 
     def send(label, amount, cls="charge", nonce=None, request_id=None, proof=None):
         n[0] += 1
@@ -169,6 +211,10 @@ def cmd_agent():
     send("replayed nonce with a different request", 700, nonce=first["fields"]["nonce"])
     out.mkdir(parents=True, exist_ok=True)
     (out / "agent_log.json").write_text(json.dumps({"run_id": run["run_id"], "log": log}, indent=1))
+    if _p("AGENT_DECAY_PHASE", "0") == "1":
+        policy = json.loads(Path(_p("WANE_POLICY", "/config/policy.json")).read_text())
+        decay_phase(send, time.sleep, time.time, t_start, [lv["offset"] for lv in policy["policy"]["levels"]])
+        (out / "agent_log.json").write_text(json.dumps({"run_id": run["run_id"], "log": log}, indent=1))
     print("agent session done", flush=True)
     while True:
         time.sleep(3600)

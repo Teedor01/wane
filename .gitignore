@@ -1,0 +1,32 @@
+# NOTE: .kiro/ must stay tracked (Kiroween rule). Never add it here.
+.venv/
+__pycache__/
+*.pyc
+.hypothesis/
+.pytest_cache/
+# generated run state and key material (never commit private keys)
+runs/
+keys/
+*.key
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# provisioned run directories hold private keys, credentials and grants: never commit them (examples/ holds the public evidence)
+run/
+run-*/
+*_credential
+*.jwt
+observer/out/
+# generated build artifacts
+src/*.egg-info/
+# migration tooling and backups (not part of the submission)
+migrate/
+.migrate-backup-*/
+apply_wane_changes.sh
+wane-changes.patch
+# final-run log files (run-final-* dirs are excluded by run-*/; these are the loose log files next to them)
+summary-*.txt
+run-final-*-*.log
+run-final-*-*.txt
+run-final-*-*.json
+run-final-*-*.err

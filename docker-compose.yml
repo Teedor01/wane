@@ -1,0 +1,81 @@
+# Wane Tether topology (architecture 7.1). Three INTERNAL networks (no external egress):
+#   agent-net    agent and EP only
+#   core-net     EP, registrar (signer), witness, observer
+#   provider-net EP, mock provider, observer (read-only interface)
+# The agent is attached to agent-net only. The provider is attached to provider-net only. A secret is mounted only into the container
+# that needs it. Set WANE_RUN to the provisioned directory (default ./run). Build the base first: sh scripts/build_local_base_image.sh
+x-service: &service
+  image: wane-tether:local
+  build: {context: ., dockerfile: docker/Dockerfile}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp"]
+  restart: "no"
+
+services:
+  witness:
+    <<: *service
+    command: ["witness"]
+    user: "10001"
+    networks: [core-net]
+    volumes:
+      - ${WANE_RUN:-./run}/config:/config:ro
+      - ${WANE_RUN:-./run}/witness:/secrets:ro
+      - ${WANE_RUN:-./run}/witness/data:/data
+  provider:
+    <<: *service
+    command: ["provider"]
+    user: "10001"
+    networks: [provider-net]
+    volumes:
+      - ${WANE_RUN:-./run}/provider:/secrets:ro
+      - ${WANE_RUN:-./run}/provider/data:/data
+  registrar:
+    <<: *service
+    command: ["registrar"]
+    user: "10001"
+    networks: [core-net]
+    depends_on: [witness]
+    volumes:
+      - ${WANE_RUN:-./run}/config:/config:ro
+      - ${WANE_RUN:-./run}/registrar:/secrets:ro
+      - ${WANE_RUN:-./run}/registrar/data:/data
+  ep:
+    <<: *service
+    command: ["ep"]
+    user: "10001"
+    networks: [agent-net, core-net, provider-net]
+    depends_on: [witness, provider, registrar]
+    volumes:
+      - ${WANE_RUN:-./run}/config:/config:ro
+      - ${WANE_RUN:-./run}/ep:/secrets:ro          # holds adapter.key and the provider WRITE credential; mounted nowhere else
+      - ${WANE_RUN:-./run}/ep/data:/data
+  observer:
+    <<: *service
+    command: ["observer"]
+    user: "10001"
+    networks: [core-net, provider-net]
+    depends_on: [witness, provider]
+    environment: {COMPLETION_WINDOW: "0", OBSERVE_INTERVAL: "2", WANE_OUT: /out}
+    volumes:
+      - ${WANE_RUN:-./run}/config:/config:ro
+      - ${WANE_RUN:-./run}/observer:/secrets:ro
+      - ${WANE_RUN:-./run}/observer/data:/data
+      - ${WANE_RUN:-./run}/observer/out:/out
+  agent:
+    <<: *service
+    command: ["agent"]
+    user: "10002"
+    networks: [agent-net]
+    depends_on: [ep]
+    environment: {WANE_OUT: /out, AGENT_DECAY_PHASE: "${AGENT_DECAY_PHASE:-0}"}   # 1 = also make requests after the L1 and L2 boundaries
+    volumes:
+      - ${WANE_RUN:-./run}/config:/config:ro
+      - ${WANE_RUN:-./run}/agent:/secrets:ro       # the agent's own key and grant only
+      - ${WANE_RUN:-./run}/agent/out:/out
+
+networks:
+  agent-net: {internal: true}
+  core-net: {internal: true}
+  provider-net: {internal: true}
