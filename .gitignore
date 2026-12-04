@@ -1,32 +1,62 @@
-# NOTE: .kiro/ must stay tracked (Kiroween rule). Never add it here.
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python generated files
 __pycache__/
-*.pyc
-.hypothesis/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Test and tooling caches
 .pytest_cache/
-# generated run state and key material (never commit private keys)
-runs/
-keys/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
 *.key
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-# provisioned run directories hold private keys, credentials and grants: never commit them (examples/ holds the public evidence)
-run/
-run-*/
+*.pem
+*.p12
+*.pfx
 *_credential
 *.jwt
+
+# Private runtime data
+runs/
+run/
+run-*/
+keys/
 observer/out/
-# generated build artifacts
-src/*.egg-info/
-# migration tooling and backups (not part of the submission)
-migrate/
-.migrate-backup-*/
-apply_wane_changes.sh
-wane-changes.patch
-# final-run log files (run-final-* dirs are excluded by run-*/; these are the loose log files next to them)
+
+# SQLite runtime databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Generated final-run logs and loose output files
 summary-*.txt
 run-final-*-*.log
 run-final-*-*.txt
 run-final-*-*.json
 run-final-*-*.err
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
